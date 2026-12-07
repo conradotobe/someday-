@@ -12,7 +12,7 @@ I built it for the small, human moments that most on-chain apps skip: a note to 
 
 | | |
 |---|---|
-| **Web app** | `web/index.html` — static, no build step, works on GitHub Pages |
+| **Web app** | [https://conradotobe.github.io/someday-/](https://conradotobe.github.io/someday-/) — static, no build step, no backend |
 | **Realm** | [gno.land/r/g15mhhh6zg05lnarruds46u690mpgjfxad0nlzah/someday](https://onyx.testnets.gno.land/r/g15mhhh6zg05lnarruds46u690mpgjfxad0nlzah/someday) |
 | **Network** | Onyx testnet (`onyx-1`) |
 | **Demo video** | _Add the 2-minute video link before submitting_ |

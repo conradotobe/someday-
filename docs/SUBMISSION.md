@@ -29,7 +29,8 @@ Someday is not another task board or escrow dashboard. It is a small consumer ri
 ## Links to fill in
 
 - Onyx gnoweb realm: https://onyx.testnets.gno.land/r/g15mhhh6zg05lnarruds46u690mpgjfxad0nlzah/someday
-- Public repository: `https://github.com/<username>/someday` _(replace before submitting)_
+- Web app: https://conradotobe.github.io/someday-/
+- Public repository: https://github.com/conradotobe/someday-
 - Demo video: `<youtube-or-drive-link>` _(replace before submitting)_
 
 ## Suggested tags
