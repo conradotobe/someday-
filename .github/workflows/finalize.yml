@@ -1,0 +1,55 @@
+name: Finalize submission links
+
+on:
+  push:
+    paths:
+      - '.github/workflows/finalize.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  finalize:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Update repository and web-app links
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+
+          repo = "https://github.com/conradotobe/someday-"
+          site = "https://conradotobe.github.io/someday-/"
+
+          p = Path("README.md")
+          s = p.read_text()
+          old = "| **Web app** | `web/index.html` — static, no build step, works on GitHub Pages |"
+          new = f"| **Web app** | [{site}]({site}) — static, no build step, no backend |"
+          if old in s:
+              s = s.replace(old, new)
+          p.write_text(s)
+
+          p = Path("docs/SUBMISSION.md")
+          s = p.read_text()
+          old = "- Public repository: `https://github.com/<username>/someday` _(replace before submitting)_"
+          if old in s:
+              s = s.replace(old, f"- Public repository: {repo}")
+          marker = "- Onyx gnoweb realm:"
+          if "- Web app:" not in s:
+              lines = s.splitlines()
+              for i, line in enumerate(lines):
+                  if line.startswith(marker):
+                      lines.insert(i + 1, f"- Web app: {site}")
+                      break
+              s = "\n".join(lines) + "\n"
+          p.write_text(s)
+          PY
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add README.md docs/SUBMISSION.md
+          if ! git diff --cached --quiet; then
+            git commit -m "Add live repository and web-app links"
+            git push
+          fi
