@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <rect width="512" height="512" rx="104" fill="#191915"/>
+  <circle cx="256" cy="256" r="174" fill="none" stroke="#c57735" stroke-width="5" stroke-dasharray="8 10"/>
+  <circle cx="256" cy="256" r="146" fill="none" stroke="#f3eddf" stroke-opacity=".35" stroke-width="2"/>
+  <path d="M158 270h196M158 224h196M158 178h112" stroke="#f3eddf" stroke-width="15" stroke-linecap="round"/>
+  <path d="M151 319c58-24 151-24 210 0" fill="none" stroke="#c57735" stroke-width="10" stroke-linecap="round"/>
+  <text x="256" y="417" text-anchor="middle" fill="#f3eddf" font-family="Georgia,serif" font-size="42" letter-spacing="8">someday</text>
+</svg>

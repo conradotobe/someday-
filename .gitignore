@@ -1,0 +1,21 @@
+# Local secrets and scratch files
+*wallet*.txt
+.env
+.env.*
+*.log
+
+# Editors and operating systems
+.DS_Store
+.idea/
+.vscode/
+*.swp
+
+# Local Gno artifacts
+*.tx
+*.signed
+
+# Do not commit a generated dependency tree if you add one later
+node_modules/
+# Python cache
+__pycache__/
+*.pyc
