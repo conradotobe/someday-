@@ -1,0 +1,59 @@
+name: Fix demo shortcut
+
+on:
+  push:
+    branches: [main]
+
+permissions:
+  contents: write
+  actions: write
+
+jobs:
+  patch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Apply the tested fix and remove this helper
+        run: |
+          cat > /tmp/someday-fix.patch <<'PATCH'
+          diff --git a/web/app.js b/web/app.js
+          index 8d08624..f6f0841 100644
+          --- a/web/app.js
+          +++ b/web/app.js
+          @@ -549,6 +549,7 @@
+                         updateSummary();
+                      } catch (error) {
+                       errorBox.textContent = error.message || "Something went wrong.";
+                      +        errorBox.scrollIntoView({ behavior: "smooth", block: "center" });
+                       } finally {
+                              sealButton.disabled = false;
+                           sealButton.textContent = "Seal this capsule";
+              @@ -558,7 +559,14 @@
+                  }
+                  
+                   function toLocalInput(date) {
+                  -    const local = new Date(date.getTime() - date.getTimezoneOffset() * 60000);
+                  +    // datetime-local has minute precision. Round up so a "5 min" shortcut
+                  +    // never lands a few seconds inside the realm's five-minute minimum.
+                  +    const rounded = new Date(date);
+                  +    if (rounded.getSeconds() > 0 || rounded.getMilliseconds() > 0) {
+                  +      rounded.setMinutes(rounded.getMinutes() + 1);
+                  +    }
+                  +    rounded.setSeconds(0, 0);
+                      +    const local = new Date(rounded.getTime() - rounded.getTimezoneOffset() * 60000);
+                       return local.toISOString().slice(0, 16);
+                   }
+               
+          PATCH
+          git apply /tmp/someday-fix.patch
+          rm .github/workflows/fix-demo-shortcut.yml
+      - name: Commit and publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Fix the five-minute capsule shortcut"
+          git push
+          gh workflow run pages.yml --ref main
