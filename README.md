@@ -15,7 +15,7 @@ I built it for the small, human moments that most on-chain apps skip: a note to 
 | **Web app** | [https://conradotobe.github.io/someday-/](https://conradotobe.github.io/someday-/) — static, no build step, no backend |
 | **Realm** | [gno.land/r/g15mhhh6zg05lnarruds46u690mpgjfxad0nlzah/someday](https://onyx.testnets.gno.land/r/g15mhhh6zg05lnarruds46u690mpgjfxad0nlzah/someday) |
 | **Network** | Onyx testnet (`onyx-1`) |
-| **Demo video** | _Add the 2-minute video link before submitting_ |
+| **Demo video** | [Watch the 2:52 demo on YouTube](https://www.youtube.com/shorts/3iuDOsOZDQU) |
 
 The web app talks directly to an Onyx RPC node and Adena. There is no backend, indexer, analytics, or tracking.
 
@@ -25,7 +25,7 @@ The web app talks directly to an Onyx RPC node and Adena. There is no backend, i
 - **Realm:** [gno.land/r/g15mhhh6zg05lnarruds46u690mpgjfxad0nlzah/someday](https://onyx.testnets.gno.land/r/g15mhhh6zg05lnarruds46u690mpgjfxad0nlzah/someday)
 - **Deploy transaction:** `5YHwT+Gzohxv4RiPt47+EjqHJuQ4dhdjmZl8AVd+aik=` (height 1,686,035)
 - **Status:** live; passed the chain's package approval check
-- **Seeded capsules:** 3 (two open shortly after deployment, one opens the next day)
+- **Seeded capsules:** 3; end-to-end demos have since added and opened capsules #4 and #5
 
 ## Why a time capsule?
 
@@ -151,7 +151,7 @@ ok      .	1.6s
 You need Git, Python 3, and the Gno toolchain. The helper script installs Gno v1.8.1 if it is missing, fetches the matching standard library, starts `gnodev`, and serves the app with a same-origin RPC proxy.
 
 ```bash
-git clone <your-public-repo-url> someday
+git clone https://github.com/conradotobe/someday-.git someday
 cd someday
 ./scripts/dev.sh
 ```

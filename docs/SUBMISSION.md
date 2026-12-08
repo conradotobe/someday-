@@ -31,7 +31,7 @@ Someday is not another task board or escrow dashboard. It is a small consumer ri
 - Onyx gnoweb realm: https://onyx.testnets.gno.land/r/g15mhhh6zg05lnarruds46u690mpgjfxad0nlzah/someday
 - Web app: https://conradotobe.github.io/someday-/
 - Public repository: https://github.com/conradotobe/someday-
-- Demo video: `<youtube-or-drive-link>` _(replace before submitting)_
+- Demo video: https://www.youtube.com/shorts/3iuDOsOZDQU
 
 ## Suggested tags
 
@@ -39,7 +39,7 @@ Gno.land, Social, Consumer, Time Capsule, Privacy, GNOT
 
 ## Live deployment
 
-The realm is live on Onyx at `gno.land/r/g15mhhh6zg05lnarruds46u690mpgjfxad0nlzah/someday` and already has three demo capsules. Deploy transaction: `5YHwT+Gzohxv4RiPt47+EjqHJuQ4dhdjmZl8AVd+aik=`.
+The realm is live on Onyx at `gno.land/r/g15mhhh6zg05lnarruds46u690mpgjfxad0nlzah/someday` and has five capsules at the time of writing, with two completed open-and-collect demos. Deploy transaction: `5YHwT+Gzohxv4RiPt47+EjqHJuQ4dhdjmZl8AVd+aik=`.
 
 ## Team
 
