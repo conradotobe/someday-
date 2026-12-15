@@ -1,6 +1,9 @@
 # DoraHacks submission draft
 
-Copy these fields into DoraHacks, then replace the three links at the bottom. Keep the project name as **Someday** — it does not start with “Gno”.
+Mainnet deployment link: https://gno.land/r/g15mhhh6zg05lnarruds46u690mpgjfxad0nlzah/someday
+Mainnet realm or package path: gno.land/r/g15mhhh6zg05lnarruds46u690mpgjfxad0nlzah/someday
+
+Copy these fields into DoraHacks with the two mainnet lines at the top of Details. Keep the project name as **Someday** — it does not start with “Gno”.
 
 ## One-liner
 
@@ -26,10 +29,12 @@ Someday is not another task board or escrow dashboard. It is a small consumer ri
 - No realm package dependencies and no unbounded global iteration
 - Static HTML/CSS/JS app using Adena and `vm/qeval`; no backend or tracking
 
-## Links to fill in
+## Links
 
-- Onyx gnoweb realm: https://onyx.testnets.gno.land/r/g15mhhh6zg05lnarruds46u690mpgjfxad0nlzah/someday
-- Web app: https://conradotobe.github.io/someday-/
+- Mainnet gnoweb realm: https://gno.land/r/g15mhhh6zg05lnarruds46u690mpgjfxad0nlzah/someday
+- Mainnet web app: https://conradotobe.github.io/someday-/
+- Onyx testnet realm: https://onyx.testnets.gno.land/r/g15mhhh6zg05lnarruds46u690mpgjfxad0nlzah/someday
+- Onyx demo mode: https://conradotobe.github.io/someday-/?network=onyx
 - Public repository: https://github.com/conradotobe/someday-
 - Demo video: https://www.youtube.com/shorts/3iuDOsOZDQU
 
@@ -39,7 +44,9 @@ Gno.land, Social, Consumer, Time Capsule, Privacy, GNOT
 
 ## Live deployment
 
-The realm is live on Onyx at `gno.land/r/g15mhhh6zg05lnarruds46u690mpgjfxad0nlzah/someday` and has five capsules at the time of writing, with two completed open-and-collect demos. Deploy transaction: `5YHwT+Gzohxv4RiPt47+EjqHJuQ4dhdjmZl8AVd+aik=`.
+The realm is live on **Gno.land mainnet** at `gno.land/r/g15mhhh6zg05lnarruds46u690mpgjfxad0nlzah/someday`. Deploy transaction: `chW3sAKeYdJo7eCGQos9o1kS7BKp0VMZ/PHer3CHPZs=` at height 2,216,018; GPAS passed at 2026-12-14 23:05:18 UTC.
+
+The original Onyx testnet deployment remains available for the seeded demo. Use the app's `?network=onyx` mode for testnet capsules; the default app and the mainnet links above are for Gno.land mainnet.
 
 ## Team
 

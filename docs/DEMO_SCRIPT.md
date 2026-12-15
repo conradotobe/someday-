@@ -1,6 +1,6 @@
 # Two-minute demo script
 
-Record at 1080p. Keep the wallet and the browser side by side. Use the Onyx deployment, not localhost, unless you are explicitly showing the local developer flow. The whole thing should feel like one continuous story, not a tour of every button.
+Record at 1080p. Keep the wallet and the browser side by side. Use the Onyx deployment at `https://conradotobe.github.io/someday-/?network=onyx`, not localhost, unless you are explicitly showing the local developer flow. The whole thing should feel like one continuous story, not a tour of every button.
 
 ## 0:00–0:15 — The hook
 

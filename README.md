@@ -12,20 +12,30 @@ I built it for the small, human moments that most on-chain apps skip: a note to 
 
 | | |
 |---|---|
-| **Web app** | [https://conradotobe.github.io/someday-/](https://conradotobe.github.io/someday-/) — static, no build step, no backend |
-| **Realm** | [gno.land/r/g15mhhh6zg05lnarruds46u690mpgjfxad0nlzah/someday](https://onyx.testnets.gno.land/r/g15mhhh6zg05lnarruds46u690mpgjfxad0nlzah/someday) |
-| **Network** | Onyx testnet (`onyx-1`) |
+| **Web app** | [https://conradotobe.github.io/someday-/](https://conradotobe.github.io/someday-/) — mainnet, static, no build step, no backend |
+| **Mainnet realm** | [gno.land/r/g15mhhh6zg05lnarruds46u690mpgjfxad0nlzah/someday](https://gno.land/r/g15mhhh6zg05lnarruds46u690mpgjfxad0nlzah/someday) |
+| **Network** | Gno.land mainnet (`gnoland-1`) |
+| **Onyx demo** | [Open the original testnet demo](https://conradotobe.github.io/someday-/?network=onyx) |
 | **Demo video** | [Watch the 2:52 demo on YouTube](https://www.youtube.com/shorts/3iuDOsOZDQU) |
 
-The web app talks directly to an Onyx RPC node and Adena. There is no backend, indexer, analytics, or tracking.
+The web app talks directly to a Gno.land mainnet RPC node and Adena. There is no backend, indexer, analytics, or tracking. The original Onyx testnet experience remains available at `?network=onyx`; capsule links preserve the selected network.
 
 ## Deployment record
+
+### Gno.land mainnet
+
+- **Network:** Gno.land mainnet (`gnoland-1`)
+- **Realm:** [gno.land/r/g15mhhh6zg05lnarruds46u690mpgjfxad0nlzah/someday](https://gno.land/r/g15mhhh6zg05lnarruds46u690mpgjfxad0nlzah/someday)
+- **Deploy transaction:** `chW3sAKeYdJo7eCGQos9o1kS7BKp0VMZ/PHer3CHPZs=` (height 2,216,018)
+- **Status:** live; passed GPAS at 2026-12-14 23:05:18 UTC
+
+### Onyx testnet
 
 - **Network:** Onyx testnet (`onyx-1`)
 - **Realm:** [gno.land/r/g15mhhh6zg05lnarruds46u690mpgjfxad0nlzah/someday](https://onyx.testnets.gno.land/r/g15mhhh6zg05lnarruds46u690mpgjfxad0nlzah/someday)
 - **Deploy transaction:** `5YHwT+Gzohxv4RiPt47+EjqHJuQ4dhdjmZl8AVd+aik=` (height 1,686,035)
 - **Status:** live; passed the chain's package approval check
-- **Seeded capsules:** 3; end-to-end demos have since added and opened capsules #4 and #5
+- **Demo:** the original seeded capsules and completed open-and-collect flows remain available in the app's Onyx mode
 
 ## Why a time capsule?
 
@@ -193,7 +203,7 @@ For a manual two-terminal setup, see [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md).
 
 The first version is intentionally small. The next useful steps are:
 
-- a mainnet deployment after a public review of the realm
+- a public security review and a community-seeded mainnet gallery
 - a second realm that turns opened capsules into a public, opt-in gallery
 - attachment hashes for letters that are too large to store on-chain
 - recipient-side reminders through an opt-in indexer (never a requirement for opening)
@@ -201,7 +211,7 @@ The first version is intentionally small. The next useful steps are:
 
 ## Deployment
 
-This repository is already deployed on Onyx at [gno.land/r/g15mhhh6zg05lnarruds46u690mpgjfxad0nlzah/someday](https://onyx.testnets.gno.land/r/g15mhhh6zg05lnarruds46u690mpgjfxad0nlzah/someday). To deploy your own copy, follow the steps above. The deploy script patches the address namespace, runs the test suite, and uploads the package. New packages on Onyx are inert until the chain approver enables them; check the status at [gpas.onyx.testnets.gno.land](https://gpas.onyx.testnets.gno.land/) and wait for `live` before seeding.
+Someday is live on Gno.land mainnet at [gno.land/r/g15mhhh6zg05lnarruds46u690mpgjfxad0nlzah/someday](https://gno.land/r/g15mhhh6zg05lnarruds46u690mpgjfxad0nlzah/someday), with the original testnet deployment preserved on Onyx. To deploy your own copy, follow the steps above. The deploy script defaults to Onyx, patches the address namespace, runs the test suite, and uploads the package. New packages are inert until the chain approver enables them; check the relevant GPAS page and wait for `live` before seeding.
 
 ## License
 

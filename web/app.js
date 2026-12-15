@@ -152,7 +152,7 @@
 
   async function connectWallet() {
     if (!window.adena) {
-      toast("Install Adena to use Someday on Onyx.");
+      toast(`Install Adena to use Someday on ${cfg.networkName}.`);
       window.open("https://adena.app/", "_blank", "noopener");
       return null;
     }
@@ -380,7 +380,7 @@
       </section>`;
 
     if (!configured) {
-      $("#recentGrid").innerHTML = emptyState("The realm is being prepared", "Once deployed to Onyx, newly sealed capsules will appear here.");
+      $("#recentGrid").innerHTML = emptyState("The realm is being prepared", `Once deployed to ${cfg.networkName}, newly sealed capsules will appear here.`);
       return;
     }
     try {
@@ -487,7 +487,7 @@
           <div class="summary-row"><span>Visibility</span><strong id="summaryMode">Public</strong></div>
           <div class="summary-row"><span>Gift</span><strong id="summaryGift">None</strong></div>
           <button class="primary-button" id="sealButton" type="submit" form="composeForm">Seal this capsule</button>
-          <p class="postage">Network fee applies · Onyx testnet</p>
+          <p class="postage">Network fee applies · ${esc(cfg.networkName)}</p>
           <div id="composeSuccess"></div>
         </aside>
       </div>`;
@@ -776,7 +776,7 @@
           <li><strong>Metadata is not encrypted.</strong> Sender, recipient, title, unlock time, and gift amount are public in both modes.</li>
           <li><strong>Someday cannot recover a passphrase.</strong> There is no backdoor and no support desk with a master key.</li>
           <li><strong>The recipient must use the right wallet.</strong> Only their address can open the capsule and collect the gift. If they never do, the gift stays in the realm.</li>
-          <li><strong>This is testnet software.</strong> Onyx GNOT has no monetary value. The realm has no admin, fee, pause switch, or upgrade key.</li>
+          <li><strong>${cfg.network === "mainnet" ? "This is mainnet software." : "This is testnet software."}</strong> ${cfg.network === "mainnet" ? "GNOT gifts and network fees have real value." : "Onyx GNOT has no monetary value."} The realm has no admin, fee, pause switch, or upgrade key.</li>
         </ul>
       </section>`;
   }
@@ -810,9 +810,18 @@
     }
   }, 1000);
 
-  $("#realmLink").href = configured ? `${cfg.gnowebUrl}/r/${cfg.realmPath.replace("gno.land/r/", "")}` : "#/how";
-  networkDot.classList.toggle("live", configured);
-  networkDot.title = configured ? `Connected to ${cfg.chainId}` : "Realm not configured";
-  renderRoute();
-  restoreWallet();
+$("#realmLink").href = configured ? `${cfg.gnowebUrl}/r/${cfg.realmPath.replace("gno.land/r/", "")}` : "#/how";
+$("#networkName").textContent = cfg.networkName;
+$("#faucetLink").hidden = cfg.network !== "onyx";
+const otherNetwork = cfg.network === "mainnet" ? "onyx" : "mainnet";
+const switchURL = new URL(window.location.href);
+if (otherNetwork === "onyx") switchURL.searchParams.set("network", "onyx");
+else switchURL.searchParams.delete("network");
+switchURL.hash = "#/";
+$("#networkSwitch").href = switchURL.toString();
+$("#networkSwitch").textContent = otherNetwork === "onyx" ? "Onyx demo" : "Mainnet app";
+networkDot.classList.toggle("live", configured);
+networkDot.title = configured ? `${cfg.networkName} · ${cfg.chainId}` : "Realm not configured";
+renderRoute();
+restoreWallet();
 })();
